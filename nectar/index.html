@@ -11,7 +11,6 @@
 <meta property="og:description" content="출제의 본질을 꿰뚫는 빈틈없는 강의. 강사 소개와 수강 후기, 겨울방학 문학특강 8주 안내.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="국어 남호종T">
-
 <meta name="theme-color" content="#0A1D3D">
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -39,7 +38,7 @@ h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.04em;text-wrap:balance}
 .g{color:var(--blue2)}
 
 /* 머리 */
-.top{position:sticky;top:0;z-index:30;background:rgba(10,29,61,.97);color:#fff}
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:12px}
 .top .name{text-decoration:none;font-weight:800;font-size:15.5px}
 .top .name b{font-family:'Cinzel',serif;font-weight:900;letter-spacing:.03em;margin-right:7px}
@@ -260,9 +259,49 @@ footer b{color:#fff}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .hw-tag{color:#E3B968;margin:0 0 18px;transform:rotate(-1.5deg);transform-origin:left bottom}
 .hw-tag svg{display:block;width:min(100%,400px);height:auto}
+.pick{position:fixed;inset:0;z-index:999;background:var(--navy);display:flex;align-items:center;justify-content:center;padding:24px}
+.pick[hidden]{display:none}
+.pick .pbox{width:100%;max-width:420px;color:#fff}
+.pick .plab{font-size:13px;font-weight:700;color:#AFC3EA;margin:0}
+.pick h2{color:#fff;font-size:24px;line-height:1.35;margin:8px 0 20px;letter-spacing:-.04em}
+.pick .pbtn{display:block;width:100%;text-align:left;font:inherit;color:#fff;text-decoration:none;cursor:pointer;background:var(--navy2);border:1.5px solid var(--navy3);border-radius:12px;padding:16px 18px;margin-top:12px}
+.pick .pbtn:hover,.pick .pbtn:focus-visible{border-color:var(--blue)}
+.pick .pbtn b{display:block;font-size:21px;font-weight:900}
+.pick .pbtn span{display:block;font-size:14px;color:#C9D1E0;margin-top:4px}
+.pick .pnote{font-size:12.5px;color:#8E9AB3;margin-top:16px}
+.sw{margin-top:8px}.sw a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
+<div id="pick" class="pick" role="dialog" aria-modal="true" aria-labelledby="pickT" hidden>
+  <div class="pbox">
+    <p class="plab">국어 남호종T · 2027 대원외고 겨울방학 특강</p>
+    <h2 id="pickT">어느 학년 안내를<br>보시겠어요?</h2>
+    <a class="pbtn" href="g1/" data-g="1"><b>예비 고1</b><span>국어 1등급 완성 특강 N:ECTAR · 토요일</span></a>
+    <button class="pbtn" type="button" data-g="2"><b>예비 고2</b><span>문학특강 N:ECTAR · 일요일</span></button>
+    <p class="pnote">한 번 고르시면 다음부터는 바로 열립니다. 페이지 맨 아래에서 다른 학년 안내로 옮겨 갈 수 있습니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var k='nectar_grade', g=null, q=new URLSearchParams(location.search).get('g');
+  try{ if(q==='2') localStorage.setItem(k,'2'); g=localStorage.getItem(k); }catch(e){}
+  if(g==='1'){ location.replace('g1/'+location.hash); return; }
+  if(g==='2') return;
+  var p=document.getElementById('pick'), root=document.documentElement;
+  p.hidden=false; root.style.overflow='hidden';
+  p.querySelector('[data-g="1"]').addEventListener('click',function(e){
+    e.preventDefault(); try{localStorage.setItem(k,'1');}catch(_){}
+    location.href='g1/'+location.hash;
+  });
+  p.querySelector('[data-g="2"]').addEventListener('click',function(){
+    try{localStorage.setItem(k,'2');}catch(_){}
+    p.hidden=true; root.style.overflow='';
+    if(location.hash){ var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
+  });
+})();
+</script>
+
 
 <header class="top">
   <div class="wrap">
@@ -277,7 +316,6 @@ footer b{color:#fff}
 </nav>
 
 <main id="top">
-
 
 <div class="hero">
   <div class="wrap grid">
@@ -306,7 +344,6 @@ footer b{color:#fff}
   </div>
 </div>
 
-
 <section id="about">
   <div class="wrap">
     <p class="eyebrow">대원 경력</p>
@@ -327,7 +364,6 @@ footer b{color:#fff}
     </div>
   </div>
 </section>
-
 
 <section id="reviews">
   <div class="wrap">
@@ -432,7 +468,6 @@ footer b{color:#fff}
   </div>
 </section>
 
-
 <section id="material">
   <div class="wrap">
     <p class="eyebrow">MATERIALS</p>
@@ -462,7 +497,6 @@ footer b{color:#fff}
   </div>
 </section>
 
-
 <section id="app">
   <div class="wrap">
     <p class="eyebrow">N:EST APP</p>
@@ -483,7 +517,6 @@ footer b{color:#fff}
   </div>
 </section>
 
-
 <section id="qna">
   <div class="wrap">
     <p class="eyebrow">1:1 Q&amp;A</p>
@@ -503,7 +536,6 @@ footer b{color:#fff}
     </div>
   </div>
 </section>
-
 
 <section id="curriculum">
   <div class="wrap">
@@ -539,7 +571,6 @@ footer b{color:#fff}
   </div>
 </section>
 
-
 <section>
   <div class="wrap">
     <p class="eyebrow">DURING THE SEMESTER</p>
@@ -555,7 +586,6 @@ footer b{color:#fff}
   </div>
 </section>
 
-
 <section id="parents">
   <div class="wrap">
     <p class="eyebrow">대원 담임 경력</p>
@@ -565,7 +595,6 @@ footer b{color:#fff}
     <p class="quote">“<span class="g">격려하고 응원</span>해 주세요!”<span class="qs">때로는 강사처럼, 때로는 담임처럼 이 시기를 함께 가겠습니다. 아이들 곁에서 믿고 지지해 주세요.</span></p>
   </div>
 </section>
-
 
 
 <section class="back" id="join">
@@ -590,7 +619,7 @@ footer b{color:#fff}
 </main>
 
 <footer>
-  <div class="wrap"><b>시대인재</b> · 국어 남호종T · 2027 대원외고 예비 고2</div>
+  <div class="wrap"><b>시대인재</b> · 국어 남호종T · 2027 대원외고 예비 고2<p class="sw"><a href="g1/">예비 고1 안내 보기 →</a></p></div>
 </footer>
 
 <nav class="dock" aria-label="빠른 메뉴">
@@ -598,5 +627,6 @@ footer b{color:#fff}
   <a class="main" href="#join">등록 안내</a>
 </nav>
 
+<script>addEventListener('load',function(){var h=location.hash.slice(1),t=h&&document.getElementById(h),p=document.getElementById('pick');if(t&&!(p&&!p.hidden)){document.documentElement.style.scrollBehavior='auto';t.scrollIntoView();document.documentElement.style.scrollBehavior='';}});</script>
 </body>
 </html>
